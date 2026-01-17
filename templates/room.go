@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"html/template"
 	"os"
-	"scummatlas"
-	l "scummatlas/condlog"
+	"github.com/ktzar/scummatlas"
+	l "github.com/ktzar/scummatlas/condlog"
 	"strings"
 )
 

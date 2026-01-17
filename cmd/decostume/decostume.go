@@ -8,9 +8,9 @@ import (
 	"image/png"
 	"image/color/palette"
 	"os"
-	"scummatlas"
-	b "scummatlas/binaryutils"
-	"scummatlas/templates"
+	"github.com/ktzar/scummatlas"
+	b "github.com/ktzar/scummatlas/binaryutils"
+	"github.com/ktzar/scummatlas/templates"
 )
 
 func main() {

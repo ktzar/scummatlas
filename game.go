@@ -3,14 +3,14 @@ package scummatlas
 import (
 	"encoding/binary"
 	"errors"
-	"fileutils"
+	"github.com/ktzar/scummatlas/fileutils"
 	"fmt"
 	"io/ioutil"
 	"os"
 	"path/filepath"
-	b "scummatlas/binaryutils"
-	l "scummatlas/condlog"
-	s "scummatlas/script"
+	b "github.com/ktzar/scummatlas/binaryutils"
+	l "github.com/ktzar/scummatlas/condlog"
+	s "github.com/ktzar/scummatlas/script"
 )
 
 type GameMetaData struct {
@@ -154,7 +154,7 @@ func (self *Game) processMainFile() {
 	self.Scripts = self.mainData.GetScripts()
 	self.Costumes = self.mainData.GetCostumes()
 
-	l.Log("structure", "Room count", len(self.RoomOffsets))
+	l.Log("structure", "Room count: %d", len(self.RoomOffsets))
 }
 
 func (self Game) dumpFile(file string, outputdir string) error {
@@ -189,7 +189,7 @@ func (self *Game) processIndex() error {
 		currBlock := data[currIndex : currIndex+blockSize]
 
 		currIndex += blockSize
-		l.Log("structure", "Parse Block", blockName)
+		l.Log("structure", "Parse Block: %s", blockName)
 		switch blockName {
 		case "RNAM":
 			self.RoomNames = ParseRoomNames(currBlock)

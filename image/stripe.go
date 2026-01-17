@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"image"
 	"image/color"
-	b "scummatlas/binaryutils"
-	l "scummatlas/condlog"
+	b "github.com/ktzar/scummatlas/binaryutils"
+	l "github.com/ktzar/scummatlas/condlog"
 )
 
 const (

@@ -2,8 +2,8 @@ package scummatlas
 
 import (
 	"fmt"
-	b "scummatlas/binaryutils"
-	l "scummatlas/condlog"
+	b "github.com/ktzar/scummatlas/binaryutils"
+	l "github.com/ktzar/scummatlas/condlog"
 )
 
 type IndexFile struct {
@@ -69,7 +69,7 @@ func ParseRoomNames(data []byte) []RoomName {
 func ParseRoomIndex(data []byte) (index []RoomIndex) {
 	var out []RoomIndex
 	numEntries := b.LE16(data, 8)
-	l.Log("structure", "Num entries: ", numEntries)
+	l.Log("structure", "Num entries: %d", numEntries)
 
 	currentIndex := 10
 	for currentIndex < len(data) {
@@ -84,7 +84,7 @@ func ParseRoomIndex(data []byte) (index []RoomIndex) {
 func ParseIndexBlock(data []byte) (index []IndexItem) {
 	var out []IndexItem
 	numEntries := b.LE16(data, 8)
-	l.Log("structure", "Num entries: ", numEntries)
+	l.Log("structure", "Num entries: %d", numEntries)
 
 	currentIndex := 10
 	for currentIndex < len(data) {

@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"image"
 	"image/color"
-	i "scummatlas/image"
-	b "scummatlas/binaryutils"
+	i "github.com/ktzar/scummatlas/image"
+	b "github.com/ktzar/scummatlas/binaryutils"
 )
 
 type Costume struct {

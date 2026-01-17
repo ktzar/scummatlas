@@ -1,9 +1,12 @@
 package templates
 
-import "html/template"
-import "scummatlas"
-import "os"
-import "fmt"
+import (
+	"fmt"
+	"html/template"
+	"os"
+
+	"github.com/ktzar/scummatlas"
+)
 
 type HexCol struct {
 	Value byte

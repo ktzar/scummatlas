@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"html/template"
 	"os"
-	"scummatlas"
-	l "scummatlas/condlog"
-	s "scummatlas/script"
+	"github.com/ktzar/scummatlas"
+	l "github.com/ktzar/scummatlas/condlog"
+	s "github.com/ktzar/scummatlas/script"
 )
 
 type scriptData struct {

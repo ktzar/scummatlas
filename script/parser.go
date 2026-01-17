@@ -3,8 +3,8 @@ package script
 import (
 	"errors"
 	"fmt"
-	b "scummatlas/binaryutils"
-	l "scummatlas/condlog"
+	b "github.com/ktzar/scummatlas/binaryutils"
+	l "github.com/ktzar/scummatlas/condlog"
 	"strings"
 )
 
@@ -307,7 +307,7 @@ func (p *ScriptParser) parseNext() (op Operation, err error) {
 		case 0x02, 0x03:
 			op.addNamedParam("stringId", getByte())
 			op.addNamedParam("index", getByte())
-			op.addNamedStringParam("char", string(getByte()))
+			op.addNamedStringParam("char", fmt.Sprintf("%c", getByte()))
 		case 0x04:
 			op.assignDst = varName(getWord())
 			op.addNamedParam("stringId", getByte())
@@ -451,7 +451,7 @@ func (p *ScriptParser) parseNext() (op Operation, err error) {
 		}
 		variable := getWord()
 		op.assignDst = fmt.Sprintf("Var[%d]", variable)
-		op.assignVal = fmt.Sprintf("Var[%d] %v 1", operation, variable)
+		op.assignVal = fmt.Sprintf("Var[%d] %s 1", variable, operation)
 	case "soundKludge":
 		items := getList()
 		op.addParam(fmt.Sprintf("%v", items))

@@ -3,8 +3,8 @@ package templates
 import (
 	"html/template"
 	"os"
-	"scummatlas"
-	l "scummatlas/condlog"
+	"github.com/ktzar/scummatlas"
+	l "github.com/ktzar/scummatlas/condlog"
 )
 
 type indexData struct {

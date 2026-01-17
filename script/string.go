@@ -1,8 +1,8 @@
 package script
 
 import "fmt"
-import b "scummatlas/binaryutils"
-import l "scummatlas/condlog"
+import b "github.com/ktzar/scummatlas/binaryutils"
+import l "github.com/ktzar/scummatlas/condlog"
 
 func parsePrintOpcode(data []byte, offset int) (actions []string, opCodeLength int) {
 	originalOffset := offset

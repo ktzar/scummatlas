@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"io/ioutil"
 	"os"
-	b "scummatlas/binaryutils"
-	s "scummatlas/script"
+	b "github.com/ktzar/scummatlas/binaryutils"
+	s "github.com/ktzar/scummatlas/script"
 )
 
 func main() {

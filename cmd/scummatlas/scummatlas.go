@@ -1,16 +1,16 @@
 package main
 
 import (
-	"fileutils"
+	"github.com/ktzar/scummatlas/fileutils"
 	"flag"
 	"fmt"
 	"image/png"
 	"image"
 	"io/ioutil"
 	"os"
-	"scummatlas"
-	l "scummatlas/condlog"
-	"scummatlas/templates"
+	"github.com/ktzar/scummatlas"
+	l "github.com/ktzar/scummatlas/condlog"
+	"github.com/ktzar/scummatlas/templates"
 	"strings"
 	"sync"
 )

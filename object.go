@@ -3,10 +3,10 @@ package scummatlas
 import (
 	"fmt"
 	goimage "image"
-	b "scummatlas/binaryutils"
-	l "scummatlas/condlog"
-	"scummatlas/image"
-	s "scummatlas/script"
+	b "github.com/ktzar/scummatlas/binaryutils"
+	l "github.com/ktzar/scummatlas/condlog"
+	"github.com/ktzar/scummatlas/image"
+	s "github.com/ktzar/scummatlas/script"
 	"strings"
 )
 

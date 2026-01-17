@@ -1,7 +1,7 @@
 package scummatlas
 
 import (
-	b "scummatlas/binaryutils"
+	b "github.com/ktzar/scummatlas/binaryutils"
 )
 
 type Box struct {

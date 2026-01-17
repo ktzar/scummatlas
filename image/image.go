@@ -4,8 +4,8 @@ import (
 	"image"
 	"fmt"
 	"image/color"
-	b "scummatlas/binaryutils"
-	l "scummatlas/condlog"
+	b "github.com/ktzar/scummatlas/binaryutils"
+	l "github.com/ktzar/scummatlas/condlog"
 )
 
 func ParseLimb(data []byte, width int, height int, palette color.Palette) (i *image.Paletted, length int) {

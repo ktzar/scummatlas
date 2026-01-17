@@ -2,9 +2,9 @@ package scummatlas
 
 import (
 	"fmt"
-	b "scummatlas/binaryutils"
-	l "scummatlas/condlog"
-	s "scummatlas/script"
+	b "github.com/ktzar/scummatlas/binaryutils"
+	l "github.com/ktzar/scummatlas/condlog"
+	s "github.com/ktzar/scummatlas/script"
 )
 
 type MainScummData struct {
@@ -105,7 +105,7 @@ func (d *MainScummData) ParseRoom(offset int, order int) Room {
 	if blockName != "ROOM" {
 		panic("No room block found")
 	}
-	l.Log("room", "Room", order)
+	l.Log("room", "Room: %d", order)
 
 	data := d.data[offset : offset+blockSize]
 	dumpBlock(fmt.Sprintf("ROOM_%d", order), data)
