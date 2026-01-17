@@ -3,3 +3,6 @@ test:
 
 coverage:
 	./coverage.sh
+
+install:
+	go install ./cmd/...
