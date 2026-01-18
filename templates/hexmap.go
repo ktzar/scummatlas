@@ -2,7 +2,6 @@ package templates
 
 import (
 	"fmt"
-	"html/template"
 	"os"
 
 	"github.com/ktzar/scummatlas"
@@ -27,9 +26,7 @@ func (h HexMapData) RowAddress(row int) string {
 const HexDumpRowSize = 32
 
 func WriteHexMap(hexmap scummatlas.HexMap, outputfile string) {
-	t := template.Must(template.ParseFiles(
-		htmlPath+"hexdump.html",
-		htmlPath+"partials.html"))
+	t := parseTemplates("hexdump.html", "partials.html")
 
 	colours := []int{
 		/* Nice pastel */

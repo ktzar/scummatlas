@@ -34,9 +34,7 @@ func writeScripts(game scummatlas.Game, outdir string) {
 		panic("Can't create index file")
 	}
 
-	t := template.Must(template.ParseFiles(
-		htmlPath+"scripts.html",
-		htmlPath+"partials.html"))
+	t := parseTemplates("scripts.html", "partials.html")
 	t.Execute(file, scriptData{
 		game.Name,
 		game.Scripts,

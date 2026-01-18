@@ -1,7 +1,6 @@
 package templates
 
 import (
-	"html/template"
 	"os"
 	"github.com/ktzar/scummatlas"
 	l "github.com/ktzar/scummatlas/condlog"
@@ -78,12 +77,12 @@ func writeIndex(game scummatlas.Game, outdir string) {
 		panic("Can't create index file")
 	}
 
-	t := template.Must(template.ParseFiles(htmlPath+"index.html", htmlPath+"partials.html"))
+	t := parseTemplates("index.html", "partials.html")
 	t.Execute(file, indexData{game.Name, game.Rooms})
 }
 
 func writeTable(game scummatlas.Game, outdir string) {
-	t := template.Must(template.ParseFiles(htmlPath+"table.html", htmlPath+"partials.html"))
+	t := parseTemplates("table.html", "partials.html")
 
 	filename := outdir + "/table.html"
 	file, err := os.Create(filename)
@@ -97,9 +96,7 @@ func writeTable(game scummatlas.Game, outdir string) {
 
 func writeMap(game scummatlas.Game, outdir string) {
 	data := newMapData(game)
-	t := template.Must(template.ParseFiles(
-		htmlPath+"map.html",
-		htmlPath+"partials.html"))
+	t := parseTemplates("map.html", "partials.html")
 
 	filename := outdir + "/map.html"
 	file, err := os.Create(filename)

@@ -2,7 +2,6 @@ package templates
 
 import (
 	"fmt"
-	"html/template"
 	"os"
 	"github.com/ktzar/scummatlas"
 	l "github.com/ktzar/scummatlas/condlog"
@@ -16,9 +15,7 @@ type roomData struct {
 }
 
 func WriteRoom(room scummatlas.Room, outputdir string) {
-	t := template.Must(template.ParseFiles(
-		htmlPath+"room.html",
-		htmlPath+"partials.html"))
+	t := parseTemplates("room.html", "partials.html")
 
 	bgPath := fmt.Sprintf("./img_bg/room%02d_bg.png", room.Id)
 	htmlPath := fmt.Sprintf("%v/room%02d.html", outputdir, room.Id)

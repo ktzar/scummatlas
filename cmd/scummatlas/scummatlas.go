@@ -1,7 +1,6 @@
 package main
 
 import (
-	"github.com/ktzar/scummatlas/fileutils"
 	"flag"
 	"fmt"
 	"image/png"
@@ -126,7 +125,9 @@ func processRoom(room scummatlas.Room) {
 }
 
 func copyStaticFiles() {
-	fileutils.CopyDir("./static", outputdir+"/static")
+	if err := scummatlas.CopyStaticFiles(outputdir); err != nil {
+		panic("Failed to copy static files: " + err.Error())
+	}
 }
 
 func writeCostume(costume int, limb int, img *image.Paletted, outputdir string) {
