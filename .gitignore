@@ -30,5 +30,5 @@ out
 *.swlt
 
 bin
-src/github.com/*
+vendor
 coverage/*
